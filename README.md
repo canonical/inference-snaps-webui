@@ -41,13 +41,17 @@ migration is mid-flight across the ecosystem. Until it settles:
 
 - `typescript` is `7.1.0-beta` and `@vue/content-mapper` is a `4.0.0-alpha` release;
   pin exact versions (as done in `package.json`) to avoid accidental upgrades.
-- ESLint's TypeScript integration (`typescript-eslint`) cannot run on TypeScript 7 yet.
-  `npm run lint` therefore only runs `oxlint`; the ESLint config is kept intact and can
-  be re-wired once [typescript-eslint supports TypeScript 7](https://typescript-eslint.io/users/dependency-versions/).
+- ESLint's TypeScript integration (`typescript-eslint`) cannot run on TypeScript 7 yet:
+  its current release refuses to load next to TypeScript 7, and its experimental native
+  (`tsgo`) backend needs a classic TypeScript 6 install, which the content mapper setup
+  cannot provide. `npm run lint` therefore only runs `oxlint`; the ESLint config is kept
+  intact and can be re-wired once
+  [typescript-eslint supports TypeScript 7](https://typescript-eslint.io/users/dependency-versions/).
   For the same reason, `.npmrc` sets `legacy-peer-deps=true` (typescript-eslint's
   `typescript` peer range still excludes 7.x).
-- Editor support is in transition: the Vue language server still expects the classic
-  TypeScript API. See [vuejs/language-tools#6170](https://github.com/vuejs/language-tools/pull/6170)
+- Editor support is still in alpha: command-line type-checking works through the content
+  mapper, but the Vue language server that goes with it (Vue Language Tools v4) is not
+  released yet. See [vuejs/language-tools#6170](https://github.com/vuejs/language-tools/pull/6170)
   for the status of Vue tooling on TypeScript 7.
 
 ## Customize configuration
